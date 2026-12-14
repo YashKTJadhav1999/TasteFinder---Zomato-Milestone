@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteFinder — Error &amp; Fallback States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page': '#0E0F12',
+        'surface': '#16181D',
+        'surface-raised': '#1E2128',
+        'border': '#2A2E37',
+        'text-primary': '#F2F3F5',
+        'text-secondary': '#A3A8B3',
+        'text-muted': '#6B7180',
+        'accent': '#FF6B4A',
+        'accent-hover': '#FF8266',
+        'on-accent': '#0E0F12',
+        'accent-surface': '#2B1815',
+        'rating-high': '#3DD68C',
+        'rating-mid': '#F5B83D',
+        'rating-low': '#F2555A',
+        'info': '#5B9DFF',
+        'warning': '#F5B83D',
+        'error': '#F2555A',
+        'warning-surface': '#261E10',
+        'error-surface': '#281417',
+        'info-surface': '#131E2E',
+        'success-surface': '#11241B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    input[type="range"].tf-slider { accent-color: #FF6B4A; }
+  </style>
+</head>
+<body class="bg-page text-text-primary font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="border-b border-border bg-page">
+      <div class="max-w-[1440px] mx-auto px-lg sm:px-2xl h-16 flex items-center justify-between gap-lg">
+        <a href="#" class="inline-flex items-center gap-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
+          <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tracking-tight">TasteFinder</span>
+        </a>
+
+        <div class="flex items-center gap-sm sm:gap-lg shrink-0">
+          <span data-component-id="badge-powered-ai" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-sm sm:px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Powered by AI</span>
+          </span>
+          <button type="button" data-component-id="button-how-it-works" data-component-type="button" data-component-variant="tertiary" class="text-text-secondary hover:text-text-primary transition-colors duration-state-change rounded px-xs py-xs whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-md" class="text-label-md">How it works</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Transient Toast (Top-right desktop, bottom mobile) -->
+    <div class="fixed bottom-lg right-lg left-lg sm:left-auto sm:bottom-auto sm:top-20 sm:right-2xl z-30 flex justify-end pointer-events-none">
+      <div role="alert" data-component-id="toast-error" data-component-type="toast" data-component-variant="error" class="pointer-events-auto inline-flex items-center gap-md px-lg py-md rounded-lg bg-error-surface border border-error text-text-primary shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+        <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">error</span>
+        <span data-design-text-token="body-sm" class="text-body-sm text-text-primary">AI ranking timed out. Showing fallback matches.</span>
+        <button type="button" onclick="this.parentElement.setAttribute(&#39;hidden&#39;,&#39;&#39;)" aria-label="Dismiss notification" class="text-text-secondary hover:text-text-primary transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-lg sm:px-2xl py-xl sm:py-2xl flex flex-col gap-2xl">
+
+      <!-- Hero Strip -->
+      <section class="flex flex-col gap-sm max-w-2xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-text-primary text-balance">
+          Find your next great meal in Bangalore
+        </h1>
+        <p data-design-text-token="body-md" class="text-body-md text-text-secondary text-pretty">
+          Tell us what you’re craving. AI ranks the best matches and explains why.
+        </p>
+      </section>
+
+      <!-- Two-Column Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-2xl items-start">
+
+        <!-- Left Column: Preferences Panel with Inline Field Error -->
+        <aside class="lg:sticky lg:top-xl w-full">
+          <form onsubmit="event.preventDefault();" data-component-id="preferences-panel" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-border p-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-xl">
+            <div class="flex items-center justify-between gap-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Preferences</h2>
+              <button type="button" class="text-text-secondary hover:text-text-primary px-sm py-xs rounded">
+                <span data-design-text-token="label-md" class="text-label-md">Reset</span>
+              </button>
+            </div>
+
+            <!-- Inline Field Error State -->
+            <div class="flex flex-col gap-sm">
+              <label for="err-loc" data-design-text-token="label-md" class="text-label-md text-text-primary">Location</label>
+              <input id="err-loc" type="text" value="Koramangala 99th Block" aria-invalid="true" aria-describedby="err-loc-msg" class="w-full px-md py-sm rounded bg-surface-raised border border-error text-body-md text-text-primary focus:border-error focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+              <span id="err-loc-msg" role="alert" data-design-text-token="body-sm" class="text-body-sm text-error flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+                Choose one of the 93 Bangalore neighborhoods or “Anywhere in Bangalore”.
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-text-primary">Budget for two</span>
+              <div role="radiogroup" class="grid grid-cols-3 gap-xs p-xs rounded bg-surface-raised border border-border">
+                <button type="button" role="radio" aria-checked="false" class="flex flex-col items-center justify-center py-sm px-xs rounded text-text-secondary"><span data-design-text-token="label-md" class="text-label-md">Low</span><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹0–400</span></button>
+                <button type="button" role="radio" aria-checked="true" class="flex flex-col items-center justify-center py-sm px-xs rounded bg-accent text-on-accent"><span data-design-text-token="label-md" class="text-label-md">Medium</span><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹401–800</span></button>
+                <button type="button" role="radio" aria-checked="false" class="flex flex-col items-center justify-center py-sm px-xs rounded text-text-secondary"><span data-design-text-token="label-md" class="text-label-md">High</span><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹801+</span></button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="text-label-md text-text-primary">Minimum rating</span>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-surface border border-rating-mid/30 text-rating-mid tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span data-design-text-token="label-md" class="text-label-md">3.5</span>
+                </span>
+              </div>
+              <input type="range" min="0" max="5" step="0.1" value="3.5" class="tf-slider w-full h-2 rounded-full bg-surface-raised cursor-pointer">
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-accent hover:bg-accent-hover text-on-accent transition-colors">
+              <span data-design-text-token="label-lg" class="text-label-lg">Get recommendations</span>
+            </button>
+          </form>
+        </aside>
+
+        <!-- Right Column: Error & Fallback States -->
+        <section aria-label="Error and fallback states" class="w-full flex flex-col gap-xl">
+
+          <!-- 1. Inline Error Card -->
+          <div role="alert" data-component-id="error-state-card" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-error-surface border border-error p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+            <div class="flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-error shrink-0 mt-xs" aria-hidden="true">error</span>
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">
+                  Something went wrong. Please try again.
+                </h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-secondary">
+                  We couldn’t reach the recommendation service. Your preferences are preserved.
+                </p>
+              </div>
+            </div>
+            <button type="button" data-component-id="button-retry" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-accent hover:bg-accent-hover text-on-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Retry</span>
+            </button>
+          </div>
+
+          <!-- 2. Service-Unavailable Variant -->
+          <div role="status" data-component-id="service-unavailable-card" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-border p-xl flex items-center gap-md">
+            <span class="material-symbols-outlined text-[22px] text-text-secondary shrink-0" aria-hidden="true">cloud_off</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Restaurant catalog is not ready yet.</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-secondary">The Bangalore dataset index is warming up. Please check back in a few seconds.</span>
+            </div>
+          </div>
+
+          <!-- 3. Amber Fallback Banner + Sample Fallback Results -->
+          <div role="status" data-component-id="fallback-banner" data-component-type="banner" data-component-variant="warning" class="rounded-lg bg-warning-surface border border-warning/50 p-xl flex items-start gap-md">
+            <span class="material-symbols-outlined text-[22px] text-warning shrink-0 mt-xs" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="text-label-md text-warning">Fallback mode</span>
+              <p data-design-text-token="body-md" class="text-body-md text-text-primary">
+                AI ranking unavailable. Showing top matches by rating and popularity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Fallback Ranked Card -->
+          <article class="rounded-lg bg-surface border border-border p-xl flex flex-col gap-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-raised border border-border text-text-primary tabular-nums"><span data-design-text-token="label-sm" class="text-label-sm">#1</span></span>
+                  <span class="px-sm py-xs rounded-full bg-warning-surface border border-warning/30 text-warning"><span data-design-text-token="label-sm" class="text-label-sm">Sorted by rating</span></span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Toit Brewpub</h3>
+                <div class="flex items-center gap-xs text-text-secondary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm">Indiranagar, 100 Feet Road</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-xs">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-surface border border-rating-high/30 text-rating-high tabular-nums">
+                  <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md" class="text-label-md">4.7</span>
+                </span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-text-secondary tabular-nums">14,950 votes</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-md pt-xs border-t border-border">
+              <div class="flex flex-wrap gap-sm">
+                <span class="px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary"><span data-design-text-token="label-sm" class="text-label-sm">Italian</span></span>
+                <span class="px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary"><span data-design-text-token="label-sm" class="text-label-sm">American</span></span>
+                <span class="px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary"><span data-design-text-token="label-sm" class="text-label-sm">Microbrewery</span></span>
+              </div>
+              <span data-design-text-token="label-md" class="text-label-md text-text-primary tabular-nums">₹1,500 for two</span>
+            </div>
+          </article>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-page mt-auto">
+      <div class="max-w-[1440px] mx-auto px-lg sm:px-2xl py-lg">
+        <p data-design-text-token="body-sm" class="text-body-sm text-text-secondary">
+          Data: Zomato Bangalore dataset (Hugging Face) · Recommendations generated by an LLM and may be imperfect.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

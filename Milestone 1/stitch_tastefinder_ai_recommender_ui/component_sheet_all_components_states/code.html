@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteFinder — Component Sheet &amp; Design Tokens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page': '#0E0F12',
+        'surface': '#16181D',
+        'surface-raised': '#1E2128',
+        'border': '#2A2E37',
+        'text-primary': '#F2F3F5',
+        'text-secondary': '#A3A8B3',
+        'text-muted': '#6B7180',
+        'accent': '#FF6B4A',
+        'accent-hover': '#FF8266',
+        'on-accent': '#0E0F12',
+        'accent-surface': '#2B1815',
+        'rating-high': '#3DD68C',
+        'rating-mid': '#F5B83D',
+        'rating-low': '#F2555A',
+        'info': '#5B9DFF',
+        'warning': '#F5B83D',
+        'error': '#F2555A',
+        'warning-surface': '#261E10',
+        'error-surface': '#281417',
+        'info-surface': '#131E2E',
+        'success-surface': '#11241B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    input[type="range"].tf-slider { accent-color: #FF6B4A; }
+  </style>
+</head>
+<body class="bg-page text-text-primary font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto px-lg sm:px-2xl py-2xl flex flex-col gap-3xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-border pb-xl flex flex-col sm:flex-row sm:items-end justify-between gap-lg">
+      <div class="flex flex-col gap-sm">
+        <div class="inline-flex items-center gap-md">
+          <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">restaurant</span></span>
+          <span data-design-text-token="label-lg" class="text-label-lg text-accent">TasteFinder Design System</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Component Sheet &amp; States</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-text-secondary">
+          Reusable dark-theme primitives and domain components built on a 4px grid with WCAG AA contrast.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary self-start sm:self-auto">
+        <span data-design-text-token="label-sm" class="text-label-sm">Inter · 12px / 8px / 999px</span>
+      </span>
+    </header>
+
+    <!-- 1. Color & Typography Tokens -->
+    <section class="flex flex-col gap-xl">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">1. Design Tokens</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-md">
+        <div class="rounded-lg bg-surface border border-border p-md flex flex-col gap-sm">
+          <div class="h-12 rounded bg-page border border-border"></div>
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Page</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">#0E0F12</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-border p-md flex flex-col gap-sm">
+          <div class="h-12 rounded bg-surface border border-border"></div>
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Surface</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">#16181D</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-border p-md flex flex-col gap-sm">
+          <div class="h-12 rounded bg-surface-raised border border-border"></div>
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Raised</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">#1E2128</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-border p-md flex flex-col gap-sm">
+          <div class="h-12 rounded bg-accent"></div>
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Accent Coral</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">#FF6B4A</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-border p-md flex flex-col gap-sm">
+          <div class="h-12 rounded bg-rating-high"></div>
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Rating 4.0+</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">#3DD68C</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-border p-md flex flex-col gap-sm">
+          <div class="h-12 rounded bg-rating-mid"></div>
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Warning / 3.0+</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">#F5B83D</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Buttons & Spinner -->
+    <section class="flex flex-col gap-xl">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">2. Buttons &amp; Spinner</h2>
+      <div class="rounded-lg bg-surface border border-border p-xl flex flex-wrap items-end gap-xl">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Primary</span>
+          <button type="button" class="px-lg py-md rounded bg-accent text-on-accent"><span data-design-text-token="label-lg" class="text-label-lg">Get recommendations</span></button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Primary Hover</span>
+          <button type="button" class="px-lg py-md rounded bg-accent-hover text-on-accent"><span data-design-text-token="label-lg" class="text-label-lg">Get recommendations</span></button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Loading</span>
+          <button type="button" disabled class="inline-flex items-center gap-sm px-lg py-md rounded bg-accent text-on-accent opacity-85 cursor-wait">
+            <span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Finding matches…</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Disabled</span>
+          <button type="button" disabled class="px-lg py-md rounded bg-accent text-on-accent opacity-40 cursor-not-allowed"><span data-design-text-token="label-lg" class="text-label-lg">Get recommendations</span></button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Secondary</span>
+          <button type="button" class="px-lg py-md rounded bg-surface-raised border border-border text-text-primary"><span data-design-text-token="label-md" class="text-label-md">Edit preferences</span></button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Ghost</span>
+          <button type="button" class="px-md py-md rounded text-text-secondary hover:text-text-primary hover:bg-surface-raised"><span data-design-text-token="label-md" class="text-label-md">Reset</span></button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Icon</span>
+          <button type="button" aria-label="Close" class="w-10 h-10 rounded bg-surface-raised border border-border text-text-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Form Controls -->
+    <section class="flex flex-col gap-xl">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">3. Form Controls &amp; States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-xl rounded-lg bg-surface border border-border p-xl">
+        <!-- Input Default & Focus -->
+        <div class="flex flex-col gap-lg">
+          <label class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-text-primary">Input (Default)</span>
+            <input type="text" placeholder="Search 93 neighborhoods..." class="w-full px-md py-sm rounded bg-surface-raised border border-border text-body-md text-text-primary placeholder:text-text-muted">
+          </label>
+          <label class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-text-primary">Input (Focused)</span>
+            <input type="text" value="Indiranagar" class="w-full px-md py-sm rounded bg-surface-raised border border-accent outline outline-2 outline-offset-2 outline-accent text-body-md text-text-primary">
+          </label>
+          <label class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-text-primary">Input (Error)</span>
+            <input type="text" value="Invalid area" aria-invalid="true" class="w-full px-md py-sm rounded bg-surface-raised border border-error text-body-md text-text-primary">
+            <span data-design-text-token="body-sm" class="text-body-sm text-error">Select a valid neighborhood.</span>
+          </label>
+        </div>
+
+        <!-- Textarea & Segmented Control -->
+        <div class="flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <div class="flex justify-between">
+              <span data-design-text-token="label-md" class="text-label-md text-text-primary">Textarea</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">18/300</span>
+            </div>
+            <textarea rows="2" class="w-full px-md py-sm rounded bg-surface-raised border border-border text-body-md text-text-primary resize-none">Romantic, rooftop</textarea>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="text-label-md text-text-primary">Segmented Control</span>
+            <div class="grid grid-cols-3 gap-xs p-xs rounded bg-surface-raised border border-border">
+              <div class="flex flex-col items-center py-sm rounded text-text-secondary"><span data-design-text-token="label-md" class="text-label-md">Low</span><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹0–400</span></div>
+              <div class="flex flex-col items-center py-sm rounded bg-accent text-on-accent"><span data-design-text-token="label-md" class="text-label-md">Medium</span><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹401–800</span></div>
+              <div class="flex flex-col items-center py-sm rounded text-text-secondary"><span data-design-text-token="label-md" class="text-label-md">High</span><span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹801+</span></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex justify-between">
+              <span data-design-text-token="label-md" class="text-label-md text-text-primary">Rating Slider</span>
+              <span data-design-text-token="label-md" class="text-label-md text-rating-mid tabular-nums">3.5★</span>
+            </div>
+            <input type="range" min="0" max="5" step="0.1" value="3.5" class="tf-slider w-full h-2 rounded-full bg-surface-raised">
+          </div>
+        </div>
+
+        <!-- Searchable Combobox Open -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-text-primary">Searchable Combobox (Open)</span>
+          <button type="button" class="w-full flex items-center justify-between px-md py-sm rounded bg-surface-raised border border-accent text-body-md text-text-primary">
+            <span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-accent">location_on</span><span>Indiranagar</span></span>
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">expand_less</span>
+          </button>
+          <div class="rounded-lg bg-surface-raised border border-border overflow-hidden">
+            <div class="p-sm border-b border-border flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[16px] text-text-secondary">search</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-primary">Indi</span>
+            </div>
+            <ul class="py-xs">
+              <li class="px-md py-sm text-body-sm text-text-secondary">Anywhere in Bangalore</li>
+              <li class="px-md py-sm text-body-sm bg-accent-surface text-accent font-medium flex justify-between"><span>Indiranagar</span><span class="material-symbols-outlined text-[16px]">check</span></li>
+              <li class="px-md py-sm text-body-sm text-text-secondary">Koramangala 5th Block</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Chips, Badges, Rating Pills, Tooltip & Divider -->
+    <section class="flex flex-col gap-xl">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">4. Chips, Badges, Rating Pills &amp; Tooltips</h2>
+      <div class="rounded-lg bg-surface border border-border p-xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center gap-md">
+          <span class="px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary"><span data-design-text-token="label-md" class="text-label-md">Chip Default</span></span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-surface border border-accent text-accent"><span class="material-symbols-outlined text-[14px]">check</span><span data-design-text-token="label-md" class="text-label-md">Chip Selected</span></span>
+          <span class="inline-flex items-center gap-xs pl-md pr-sm py-xs rounded-full bg-surface-raised border border-border text-text-primary"><span data-design-text-token="label-md" class="text-label-md">Removable</span><span class="material-symbols-outlined text-[14px] text-text-secondary">close</span></span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent tabular-nums"><span data-design-text-token="label-sm" class="text-label-sm">#1</span></span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-surface border border-accent/40 text-accent"><span class="material-symbols-outlined text-[14px]">auto_awesome</span><span data-design-text-token="label-sm" class="text-label-sm">Top pick</span></span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-surface border border-rating-high/30 text-rating-high tabular-nums"><span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span data-design-text-token="label-md" class="text-label-md">4.4</span></span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-surface border border-rating-mid/30 text-rating-mid tabular-nums"><span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span data-design-text-token="label-md" class="text-label-md">3.5</span></span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-surface border border-rating-low/30 text-rating-low tabular-nums"><span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span data-design-text-token="label-md" class="text-label-md">2.7</span></span>
+          <!-- Tooltip -->
+          <span role="tooltip" class="px-md py-xs rounded bg-surface-raised border border-border text-text-primary shadow-lg"><span data-design-text-token="label-sm" class="text-label-sm">Tooltip: Sorted by LLM relevance</span></span>
+        </div>
+        <hr class="border-border">
+        <!-- Toasts -->
+        <div class="flex flex-wrap gap-md">
+          <div class="inline-flex items-center gap-md px-lg py-md rounded-lg bg-info-surface border border-info/40 text-text-primary">
+            <span class="material-symbols-outlined text-[20px] text-info">info</span>
+            <span data-design-text-token="body-sm" class="text-body-sm">Info toast: Dataset updated</span>
+          </div>
+          <div class="inline-flex items-center gap-md px-lg py-md rounded-lg bg-surface-raised border border-border text-text-primary">
+            <span class="material-symbols-outlined text-[20px] text-rating-high">check_circle</span>
+            <span data-design-text-token="body-sm" class="text-body-sm">Success toast: Preferences reset</span>
+          </div>
+          <div class="inline-flex items-center gap-md px-lg py-md rounded-lg bg-error-surface border border-error text-text-primary">
+            <span class="material-symbols-outlined text-[20px] text-error">error</span>
+            <span data-design-text-token="body-sm" class="text-body-sm">Error toast: Request failed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Mobile Compact Card Variant -->
+    <section class="flex flex-col gap-xl">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">5. Mobile Compact Recommendation Card (375px)</h2>
+      <div class="max-w-[375px] rounded-lg bg-surface border border-accent/70 p-lg flex flex-col gap-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-xs">
+              <span class="px-sm py-xs rounded-full bg-accent text-on-accent tabular-nums"><span data-design-text-token="label-sm" class="text-label-sm">#1</span></span>
+              <span class="px-sm py-xs rounded-full bg-accent-surface text-accent"><span data-design-text-token="label-sm" class="text-label-sm">Top pick</span></span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Chianti</h3>
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-secondary">Indiranagar · ₹800 for two</span>
+          </div>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-surface text-rating-high tabular-nums">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span data-design-text-token="label-md" class="text-label-md">4.5</span>
+          </span>
+        </div>
+        <div class="rounded bg-surface-raised border border-border border-l-2 border-l-accent p-md">
+          <span data-design-text-token="label-sm" class="text-label-sm text-accent block mb-xs">Why it fits</span>
+          <p data-design-text-token="body-sm" class="text-body-sm text-text-primary">Candlelit terrace seating off 12th Main with standout handmade ravioli.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>

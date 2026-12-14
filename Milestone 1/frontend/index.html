@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TasteFinder · AI restaurant recommendations for Bangalore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Icon sprite: inline SVG so the page needs no icon font. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-restaurant" viewBox="0 0 24 24"><path d="M8 2v9a2 2 0 0 1-2 2v9M4 2v6a2 2 0 0 0 4 0V2M6 2v6M17 22V2c-2.5 1-4 4-4 8v4h4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M4 15h16l-1 3H5zM12 4v0"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path class="fill" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.01"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8 8a5 5 0 0 0-1 9.9h10M12 6a6 6 0 0 1 6 6 4 4 0 0 1 2 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4.5 4.5 0 0 1 6.5-4"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
+  </svg>
+
+  <header class="appbar">
+    <div class="container appbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark"><svg class="icon"><use href="#i-restaurant"/></svg></span>
+        <span class="brand-name">TasteFinder</span>
+      </a>
+      <div class="appbar-actions">
+        <span class="pill pill-muted"><svg class="icon sm accent"><use href="#i-sparkle"/></svg>Powered by AI</span>
+        <button type="button" class="btn-text" id="how-btn" aria-expanded="false" aria-controls="how-panel">How it works</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero">
+      <h1>Find your next great meal in Bangalore</h1>
+      <p>Tell us what you’re craving. AI ranks the best matches and explains why.</p>
+      <ol id="how-panel" class="how" hidden>
+        <li><b>Filter.</b> Your location, budget, cuisine and rating narrow the catalog to a short list.</li>
+        <li><b>Rank.</b> An AI model reads that list with your extra preferences and picks the best fits.</li>
+        <li><b>Explain.</b> Each pick comes with a short “why it fits”. Ratings and prices come from the catalog, not the AI.</li>
+      </ol>
+    </section>
+
+    <!-- Mobile: compact summary once a search has run -->
+    <div id="summary-bar" class="summary-bar" hidden>
+      <div class="summary-text">
+        <span id="summary-line" class="label-md"></span>
+        <span id="summary-extra" class="body-sm muted"></span>
+      </div>
+      <button type="button" class="btn-secondary sm" id="summary-edit">Edit preferences</button>
+    </div>
+
+    <div class="layout">
+      <aside id="prefs-panel" class="prefs-panel">
+        <form id="prefs" class="card card-elevated form" novalidate>
+          <div class="form-head">
+            <h2>Preferences</h2>
+            <button type="button" class="btn-text" id="reset">Reset</button>
+          </div>
+
+          <div class="field" data-field="location">
+            <label for="location" class="label-md">Location</label>
+            <div class="select-wrap">
+              <svg class="icon accent lead"><use href="#i-pin"/></svg>
+              <select id="location" name="location"></select>
+              <svg class="icon trail"><use href="#i-chevron"/></svg>
+            </div>
+            <small class="err" data-for="location"></small>
+          </div>
+
+          <fieldset class="field" data-field="budget">
+            <legend class="label-md">Budget for two</legend>
+            <div id="budget" class="segmented" role="radiogroup" aria-label="Budget for two"></div>
+            <small class="err" data-for="budget"></small>
+          </fieldset>
+
+          <div class="field" data-field="cuisine">
+            <div class="field-head">
+              <label for="cuisine" class="label-md">Cuisine</label>
+              <span class="label-sm muted">Optional</span>
+            </div>
+            <div class="select-wrap">
+              <svg class="icon accent lead"><use href="#i-restaurant"/></svg>
+              <select id="cuisine" name="cuisine"></select>
+              <svg class="icon trail"><use href="#i-chevron"/></svg>
+            </div>
+            <small class="err" data-for="cuisine"></small>
+          </div>
+
+          <div class="field" data-field="min_rating">
+            <div class="field-head">
+              <label for="min_rating" class="label-md">Minimum rating</label>
+              <span id="rating-badge" class="rating-pill mid"><svg class="icon sm"><use href="#i-star"/></svg><output id="rating-out" for="min_rating">3.5</output></span>
+            </div>
+            <input id="min_rating" name="min_rating" type="range" min="0" max="5" step="0.1" value="3.5" class="slider">
+            <div class="slider-scale label-sm muted"><span>0.0</span><span>2.5</span><span>5.0</span></div>
+            <small class="err" data-for="min_rating"></small>
+          </div>
+
+          <div class="field field-row" data-field="limit">
+            <div>
+              <span class="label-md" id="limit-label">Number of results</span>
+              <span class="body-sm muted block" id="limit-hint">Between 1 and 10</span>
+            </div>
+            <div class="stepper" role="group" aria-labelledby="limit-label">
+              <button type="button" class="icon-btn" id="limit-dec" aria-label="Decrease results"><svg class="icon"><use href="#i-minus"/></svg></button>
+              <output id="limit-out" class="label-lg num" aria-live="polite">5</output>
+              <button type="button" class="icon-btn" id="limit-inc" aria-label="Increase results"><svg class="icon"><use href="#i-plus"/></svg></button>
+            </div>
+            <input type="hidden" id="limit" name="limit" value="5">
+            <small class="err" data-for="limit"></small>
+          </div>
+
+          <div class="field" data-field="additional_preferences">
+            <div class="field-head">
+              <label for="additional_preferences" class="label-md">Additional preferences</label>
+              <span class="label-sm muted num"><span id="char-count">0</span>/<span id="char-max">500</span></span>
+            </div>
+            <textarea id="additional_preferences" name="additional_preferences" rows="3"
+                      placeholder="e.g., family-friendly, quick service, rooftop, good for groups"></textarea>
+            <div id="quick-chips" class="chips"></div>
+            <small class="err" data-for="additional_preferences"></small>
+          </div>
+
+          <button id="submit" type="submit" class="btn-primary block">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">Get recommendations</span>
+          </button>
+        </form>
+      </aside>
+
+      <section id="results" class="results" aria-live="polite" aria-label="Recommendations"></section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container body-sm muted">
+      Data: Zomato Bangalore dataset (Hugging Face) · Recommendations generated by an LLM and may be imperfect.
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+
+  <template id="card-tpl">
+    <article class="card rec-card" tabindex="0">
+      <div class="rec-top">
+        <div class="rec-title">
+          <div class="rec-badges"><span class="rank"></span></div>
+          <h3 class="name"></h3>
+          <div class="loc body-sm muted"><svg class="icon sm"><use href="#i-pin"/></svg><span></span></div>
+        </div>
+        <div class="rec-rating">
+          <span class="rating-pill"><svg class="icon sm"><use href="#i-star"/></svg><span class="rating-val"></span></span>
+          <span class="votes body-sm muted num"></span>
+        </div>
+      </div>
+      <div class="rec-meta">
+        <div class="chips cuisines"></div>
+        <div class="rec-facts">
+          <span class="cost label-md num"></span>
+          <span class="tag band"></span>
+        </div>
+      </div>
+      <div class="why">
+        <span class="label-sm accent">Why it fits</span>
+        <p class="why-text"></p>
+        <button type="button" class="btn-text sm more" hidden>Read more</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

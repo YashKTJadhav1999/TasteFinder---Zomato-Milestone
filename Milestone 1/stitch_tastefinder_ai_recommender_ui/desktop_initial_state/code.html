@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteFinder — Find your next great meal in Bangalore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page': '#0E0F12',
+        'surface': '#16181D',
+        'surface-raised': '#1E2128',
+        'border': '#2A2E37',
+        'text-primary': '#F2F3F5',
+        'text-secondary': '#A3A8B3',
+        'text-muted': '#6B7180',
+        'accent': '#FF6B4A',
+        'accent-hover': '#FF8266',
+        'on-accent': '#0E0F12',
+        'accent-surface': '#2B1815',
+        'rating-high': '#3DD68C',
+        'rating-mid': '#F5B83D',
+        'rating-low': '#F2555A',
+        'info': '#5B9DFF',
+        'warning': '#F5B83D',
+        'error': '#F2555A',
+        'warning-surface': '#261E10',
+        'error-surface': '#281417',
+        'info-surface': '#131E2E',
+        'success-surface': '#11241B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    input[type="range"].tf-slider { accent-color: #FF6B4A; }
+  </style>
+</head>
+<body class="bg-page text-text-primary font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="border-b border-border bg-page">
+      <div class="max-w-[1440px] mx-auto px-lg sm:px-2xl h-16 flex items-center justify-between gap-lg">
+        <a href="#" class="inline-flex items-center gap-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
+          <span class="w-8 h-8 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary tracking-tight">TasteFinder</span>
+        </a>
+
+        <div class="flex items-center gap-sm sm:gap-lg shrink-0">
+          <span data-component-id="badge-powered-ai" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-sm sm:px-md py-xs rounded-full bg-surface-raised border border-border text-text-secondary whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Powered by AI</span>
+          </span>
+          <button type="button" data-component-id="button-how-it-works" data-component-type="button" data-component-variant="tertiary" onclick="document.getElementById(&#39;how-it-works-modal&#39;).showModal()" class="text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded px-xs py-xs whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-md" class="text-label-md">How it works</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-lg sm:px-2xl py-xl sm:py-2xl flex flex-col gap-2xl">
+
+      <!-- Hero Strip -->
+      <section class="flex flex-col gap-sm max-w-2xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-text-primary text-balance">
+          Find your next great meal in Bangalore
+        </h1>
+        <p data-design-text-token="body-md" class="text-body-md text-text-secondary text-pretty">
+          Tell us what you’re craving. AI ranks the best matches and explains why.
+        </p>
+      </section>
+
+      <!-- Two-Column Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-2xl items-start">
+
+        <!-- Left Column: Preferences Panel (Sticky on Desktop) -->
+        <aside class="lg:sticky lg:top-xl w-full">
+          <form id="preferences-form" onsubmit="event.preventDefault();" data-component-id="preferences-panel" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-border p-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-xl">
+            <div class="flex items-center justify-between gap-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Preferences</h2>
+              <button type="button" onclick="resetForm()" data-component-id="button-reset" data-component-type="button" data-component-variant="tertiary" class="text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded px-sm py-xs">
+                <span data-design-text-token="label-md" class="text-label-md">Reset</span>
+              </button>
+            </div>
+
+            <!-- Location Searchable Combobox -->
+            <div data-component-id="select-location" data-component-type="select" data-component-variant="custom" class="relative flex flex-col gap-sm">
+              <label id="location-label" data-design-text-token="label-md" class="text-label-md text-text-primary">Location</label>
+              <button id="location-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="location-label" aria-controls="location-listbox" onclick="toggleDropdown(&#39;location-dropdown&#39;, &#39;location-trigger&#39;)" class="w-full flex items-center justify-between px-md py-sm rounded bg-surface-raised border border-border hover:border-text-secondary text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="flex items-center gap-sm min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">location_on</span>
+                  <span id="location-value" data-design-text-token="body-md" class="text-body-md truncate">Anywhere in Bangalore</span>
+                </span>
+                <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="location-dropdown" hidden class="absolute top-full left-0 right-0 mt-xs z-20 rounded-lg bg-surface-raised border border-border shadow-[0_12px_32px_rgba(0,0,0,0.5)] overflow-hidden">
+                <div class="p-sm border-b border-border flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[16px] text-text-secondary pl-xs" aria-hidden="true">search</span>
+                  <input type="text" oninput="filterList(&#39;location-listbox&#39;, this.value)" placeholder="Search 93 neighborhoods..." class="w-full bg-transparent border-0 p-0 text-body-sm text-text-primary placeholder:text-text-muted focus:ring-0">
+                </div>
+                <ul id="location-listbox" role="listbox" aria-labelledby="location-label" class="max-h-52 overflow-y-auto py-xs">
+                  <li role="option" aria-selected="true" onclick="selectOption(&#39;location&#39;, &#39;Anywhere in Bangalore&#39;)" class="px-md py-sm text-body-sm text-accent bg-accent-surface font-medium flex items-center justify-between cursor-pointer">
+                    <span>Anywhere in Bangalore</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;Indiranagar&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Indiranagar</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;Koramangala 5th Block&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Koramangala 5th Block</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;BTM&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">BTM</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;HSR&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">HSR</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;Jayanagar&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Jayanagar</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;Whitefield&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Whitefield</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;Banashankari&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Banashankari</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;JP Nagar&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">JP Nagar</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;location&#39;, &#39;Malleshwaram&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Malleshwaram</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Budget Segmented Control -->
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-text-primary">Budget for two</span>
+              <div role="radiogroup" aria-label="Budget for two" data-component-id="segmented-budget" data-component-type="segmented-control" data-component-variant="three-up" class="grid grid-cols-3 gap-xs p-xs rounded bg-surface-raised border border-border">
+                <button type="button" role="radio" aria-checked="false" onclick="selectBudget(this)" class="budget-opt flex flex-col items-center justify-center py-sm px-xs rounded text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-md" class="text-label-md">Low</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">₹0–400</span>
+                </button>
+                <button type="button" role="radio" aria-checked="true" onclick="selectBudget(this)" class="budget-opt flex flex-col items-center justify-center py-sm px-xs rounded bg-accent text-on-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-md" class="text-label-md">Medium</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">₹401–800</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" onclick="selectBudget(this)" class="budget-opt flex flex-col items-center justify-center py-sm px-xs rounded text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-md" class="text-label-md">High</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">₹801+</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cuisine Select -->
+            <div data-component-id="select-cuisine" data-component-type="select" data-component-variant="custom" class="relative flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <label id="cuisine-label" data-design-text-token="label-md" class="text-label-md text-text-primary">Cuisine</label>
+                <span data-design-text-token="label-sm" class="text-label-sm text-text-secondary">Optional</span>
+              </div>
+              <button id="cuisine-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cuisine-label" aria-controls="cuisine-listbox" onclick="toggleDropdown(&#39;cuisine-dropdown&#39;, &#39;cuisine-trigger&#39;)" class="w-full flex items-center justify-between px-md py-sm rounded bg-surface-raised border border-border hover:border-text-secondary text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="flex items-center gap-sm min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">restaurant_menu</span>
+                  <span id="cuisine-value" data-design-text-token="body-md" class="text-body-md truncate">All cuisines</span>
+                </span>
+                <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="cuisine-dropdown" hidden class="absolute top-full left-0 right-0 mt-xs z-20 rounded-lg bg-surface-raised border border-border shadow-[0_12px_32px_rgba(0,0,0,0.5)] overflow-hidden">
+                <div class="p-sm border-b border-border flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[16px] text-text-secondary pl-xs" aria-hidden="true">search</span>
+                  <input type="text" oninput="filterList(&#39;cuisine-listbox&#39;, this.value)" placeholder="Search cuisines..." class="w-full bg-transparent border-0 p-0 text-body-sm text-text-primary placeholder:text-text-muted focus:ring-0">
+                </div>
+                <ul id="cuisine-listbox" role="listbox" aria-labelledby="cuisine-label" class="max-h-48 overflow-y-auto py-xs">
+                  <li role="option" aria-selected="true" onclick="selectOption(&#39;cuisine&#39;, &#39;All cuisines&#39;)" class="px-md py-sm text-body-sm text-accent bg-accent-surface font-medium flex items-center justify-between cursor-pointer">
+                    <span>All cuisines</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;North Indian&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">North Indian</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;South Indian&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">South Indian</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;Chinese&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Chinese</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;Italian&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Italian</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;Cafe&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Cafe</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;Biryani&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Biryani</li>
+                  <li role="option" aria-selected="false" onclick="selectOption(&#39;cuisine&#39;, &#39;Desserts&#39;)" class="px-md py-sm text-body-sm text-text-secondary hover:bg-surface hover:text-text-primary cursor-pointer">Desserts</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Minimum Rating Slider -->
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <label for="rating-slider" data-design-text-token="label-md" class="text-label-md text-text-primary">Minimum rating</label>
+                <span id="rating-badge" data-component-id="badge-rating-live" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-surface border border-rating-mid/30 text-rating-mid tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span id="rating-val" data-design-text-token="label-md" class="text-label-md">3.5</span>
+                </span>
+              </div>
+              <input id="rating-slider" type="range" min="0" max="5" step="0.1" value="3.5" oninput="updateRating(this.value)" class="tf-slider w-full h-2 rounded-full bg-surface-raised cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <div class="flex justify-between text-text-secondary tabular-nums">
+                <span data-design-text-token="label-sm" class="text-label-sm">0.0</span>
+                <span data-design-text-token="label-sm" class="text-label-sm">2.5</span>
+                <span data-design-text-token="label-sm" class="text-label-sm">5.0</span>
+              </div>
+            </div>
+
+            <!-- Number of Results Stepper -->
+            <div class="flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="text-label-md text-text-primary">Number of results</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-text-secondary">Between 1 and 10</span>
+              </div>
+              <div data-component-id="stepper-results" data-component-type="stepper" data-component-variant="compact" class="inline-flex items-center gap-sm p-xs rounded bg-surface-raised border border-border">
+                <button type="button" aria-label="Decrease results" onclick="stepResults(-1)" class="w-8 h-8 rounded inline-flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="results-count" data-design-text-token="label-lg" class="text-label-lg w-6 text-center text-text-primary tabular-nums">5</span>
+                <button type="button" aria-label="Increase results" onclick="stepResults(1)" class="w-8 h-8 rounded inline-flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Additional Preferences Textarea + Quick-add Chips -->
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <label for="prefs-notes" data-design-text-token="label-md" class="text-label-md text-text-primary">Additional preferences</label>
+                <span id="char-count" data-design-text-token="label-sm" class="text-label-sm text-text-secondary tabular-nums">0/300</span>
+              </div>
+              <textarea id="prefs-notes" rows="3" maxlength="300" oninput="document.getElementById(&#39;char-count&#39;).textContent = this.value.length + &#39;/300&#39;" placeholder="e.g., family-friendly, quick service, rooftop, good for groups" class="w-full px-md py-sm rounded bg-surface-raised border border-border text-body-md text-text-primary placeholder:text-text-muted focus:border-accent focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change resize-none"></textarea>
+              <div class="flex flex-wrap gap-sm pt-xs">
+                <button type="button" aria-pressed="false" onclick="toggleQuickChip(this, &#39;Family-friendly&#39;)" data-component-id="chip-quick-1" data-component-type="chip" data-component-variant="filter" class="quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Family-friendly</span>
+                </button>
+                <button type="button" aria-pressed="false" onclick="toggleQuickChip(this, &#39;Quick service&#39;)" data-component-id="chip-quick-2" data-component-type="chip" data-component-variant="filter" class="quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Quick service</span>
+                </button>
+                <button type="button" aria-pressed="false" onclick="toggleQuickChip(this, &#39;Romantic&#39;)" data-component-id="chip-quick-3" data-component-type="chip" data-component-variant="filter" class="quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Romantic</span>
+                </button>
+                <button type="button" aria-pressed="false" onclick="toggleQuickChip(this, &#39;Outdoor seating&#39;)" data-component-id="chip-quick-4" data-component-type="chip" data-component-variant="filter" class="quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Outdoor seating</span>
+                </button>
+                <button type="button" aria-pressed="false" onclick="toggleQuickChip(this, &#39;Pet-friendly&#39;)" data-component-id="chip-quick-5" data-component-type="chip" data-component-variant="filter" class="quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Pet-friendly</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary Submit CTA -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-accent hover:bg-accent-hover active:scale-[0.99] text-on-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span data-design-text-token="label-lg" class="text-label-lg">Get recommendations</span>
+            </button>
+          </form>
+        </aside>
+
+        <!-- Right Column: Initial (Pre-Search) State -->
+        <section aria-label="Recommendations" class="w-full">
+          <div data-component-id="initial-state-card" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-border p-2xl sm:p-3xl flex flex-col items-center text-center gap-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+            <span class="w-14 h-14 rounded-full bg-accent-surface border border-accent/30 text-accent inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">auto_awesome</span>
+            </span>
+
+            <div class="flex flex-col gap-sm max-w-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">
+                Set your preferences and hit Get recommendations
+              </h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary text-pretty">
+                Pick a Bangalore neighborhood, budget, and vibe—or start with one of these popular cravings.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-sm pt-xs">
+              <button type="button" onclick="applyPreset(&#39;BTM&#39;, &#39;Low&#39;, &#39;Biryani&#39;, 3.5, &#39;Quick service, affordable&#39;)" data-component-id="chip-example-1" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-raised hover:bg-border border border-border text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-md" class="text-label-md">Cheap biryani in BTM</span>
+              </button>
+
+              <button type="button" onclick="applyPreset(&#39;Indiranagar&#39;, &#39;High&#39;, &#39;Italian&#39;, 4.0, &#39;Romantic, rooftop seating&#39;)" data-component-id="chip-example-2" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-raised hover:bg-border border border-border text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-md" class="text-label-md">Date night in Indiranagar</span>
+              </button>
+
+              <button type="button" onclick="applyPreset(&#39;Jayanagar&#39;, &#39;Medium&#39;, &#39;South Indian&#39;, 3.8, &#39;Family-friendly, good for groups&#39;)" data-component-id="chip-example-3" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-raised hover:bg-border border border-border text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">group</span>
+                <span data-design-text-token="label-md" class="text-label-md">Family dinner in Jayanagar</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-page mt-auto">
+      <div class="max-w-[1440px] mx-auto px-lg sm:px-2xl py-lg">
+        <p data-design-text-token="body-sm" class="text-body-sm text-text-secondary">
+          Data: Zomato Bangalore dataset (Hugging Face) · Recommendations generated by an LLM and may be imperfect.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- How it works modal -->
+  <dialog id="how-it-works-modal" class="rounded-lg bg-surface border border-border text-text-primary p-xl max-w-md w-full backdrop:bg-page/80">
+    <div class="flex items-center justify-between mb-md">
+      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">How TasteFinder works</h3>
+      <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" aria-label="Close" class="w-8 h-8 rounded inline-flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-raised">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+    <p data-design-text-token="body-md" class="text-body-md text-text-secondary mb-lg">
+      We filter 50,000+ Bangalore restaurant listings by your neighborhood, budget, cuisine, and rating floor, then an LLM ranks the top candidates and writes a concise explanation for each match.
+    </p>
+    <button type="button" onclick="this.closest(&#39;dialog&#39;).close()" class="w-full py-sm px-lg rounded bg-accent text-on-accent font-semibold">Got it</button>
+  </dialog>
+
+  <script>
+    function toggleDropdown(id, triggerId) {
+      const el = document.getElementById(id);
+      const trigger = document.getElementById(triggerId);
+      const isHidden = el.hasAttribute('hidden');
+      document.querySelectorAll('#location-dropdown, #cuisine-dropdown').forEach(d => d.setAttribute('hidden', ''));
+      if (isHidden) {
+        el.removeAttribute('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+      } else {
+        el.setAttribute('hidden', '');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+    function selectOption(type, value) {
+      document.getElementById(type + '-value').textContent = value;
+      document.getElementById(type + '-dropdown').setAttribute('hidden', '');
+      document.getElementById(type + '-trigger').setAttribute('aria-expanded', 'false');
+    }
+    function filterList(listId, query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('#' + listId + ' li').forEach(li => {
+        li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+    function selectBudget(btn) {
+      document.querySelectorAll('.budget-opt').forEach(b => {
+        b.setAttribute('aria-checked', 'false');
+        b.className = 'budget-opt flex flex-col items-center justify-center py-sm px-xs rounded text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.className = 'budget-opt flex flex-col items-center justify-center py-sm px-xs rounded bg-accent text-on-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+    }
+    function updateRating(val) {
+      const num = parseFloat(val).toFixed(1);
+      document.getElementById('rating-val').textContent = num;
+      const badge = document.getElementById('rating-badge');
+      if (num >= 4.0) {
+        badge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-surface border border-rating-high/30 text-rating-high tabular-nums';
+      } else if (num >= 3.0) {
+        badge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-surface border border-rating-mid/30 text-rating-mid tabular-nums';
+      } else {
+        badge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-surface border border-rating-low/30 text-rating-low tabular-nums';
+      }
+    }
+    function stepResults(delta) {
+      const el = document.getElementById('results-count');
+      let v = parseInt(el.textContent, 10) + delta;
+      if (v < 1) v = 1;
+      if (v > 10) v = 10;
+      el.textContent = v;
+    }
+    function toggleQuickChip(btn, text) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      if (!pressed) {
+        btn.className = 'quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-surface border border-accent text-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+        const ta = document.getElementById('prefs-notes');
+        ta.value = ta.value ? ta.value + ', ' + text.toLowerCase() : text;
+        document.getElementById('char-count').textContent = ta.value.length + '/300';
+      } else {
+        btn.className = 'quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+      }
+    }
+    function applyPreset(loc, budget, cuisine, rating, notes) {
+      selectOption('location', loc);
+      selectOption('cuisine', cuisine);
+      document.getElementById('rating-slider').value = rating;
+      updateRating(rating);
+      document.getElementById('prefs-notes').value = notes;
+      document.getElementById('char-count').textContent = notes.length + '/300';
+      document.querySelectorAll('.budget-opt').forEach(b => {
+        if (b.textContent.includes(budget)) selectBudget(b);
+      });
+    }
+    function resetForm() {
+      applyPreset('Anywhere in Bangalore', 'Medium', 'All cuisines', 3.5, '');
+      document.getElementById('results-count').textContent = '5';
+      document.querySelectorAll('.quick-chip').forEach(b => {
+        b.setAttribute('aria-pressed', 'false');
+        b.className = 'quick-chip inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-raised hover:bg-border border border-border text-text-secondary hover:text-text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+      });
+    }
+  </script>
+
+
+</body></html>
