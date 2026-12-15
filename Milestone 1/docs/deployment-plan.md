@@ -197,7 +197,7 @@ Replace `YOUR-RAILWAY-DOMAIN.up.railway.app` with the Railway domain from step 4
 - [ ] Create the Railway service: root `Milestone 1`, variables set, domain generated
 - [ ] Railway checks pass: `/api/options` and `/api/recommend` return `used_fallback: false`
 - [x] Add `web/vercel.json` and `engines.node` in `package.json`
-- [ ] Replace `YOUR-RAILWAY-DOMAIN` in `web/vercel.json` with the real Railway domain
+- [x] Replace `YOUR-RAILWAY-DOMAIN` in `web/vercel.json` with the real Railway domain
 - [ ] Create the Vercel project: root `Milestone 1/web`
 - [ ] All end-to-end checks in section 6 pass
 - [ ] Groq spending limit set
